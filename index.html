@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>VEX 情蒐站</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="logo" aria-hidden="true"><i></i><i></i></div>
+  <div class="brand"><b>VEX 情蒐站</b><small id="subTitle">Override</small></div>
+  <span id="sync" class="pill">載入中</span>
+  <button type="button" class="iconbtn" data-act="refresh" aria-label="重新整理">↻</button>
+  <button type="button" class="iconbtn" data-act="settings" aria-label="設定">⚙</button>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <!-- 第一頁：蒐集資訊 -->
+  <section id="page-collect" class="page">
+    <div class="pg-head"><h2>蒐集資訊</h2><p>選一隊開始填寫。同一隊可以蒐集很多場，系統會自動平均。</p></div>
+    <div class="search"><input id="fltQ" type="search" placeholder="輸入隊號或隊名篩選…" autocomplete="off"></div>
+    <div class="flt" role="group" aria-label="篩選">
+      <button type="button" data-act="flt" data-f="all">全部</button>
+      <button type="button" data-act="flt" data-f="none">未蒐集</button>
+      <button type="button" data-act="flt" data-f="low">不足 2 場</button>
+      <button type="button" data-act="flt" data-f="meet">會遇到的</button>
+    </div>
+    <div id="collectStat" class="sub"></div>
+    <div id="teamGrid" class="grid"></div>
+  </section>
+
+  <!-- 第二頁：檢視資料 -->
+  <section id="page-view" class="page" hidden>
+    <div class="pg-head"><h2>檢視資料</h2><p>輸入隊號（例：3952B）或場次（例：Q26）</p></div>
+    <div class="search">
+      <button type="button" id="btnBack" class="iconbtn" data-act="back" aria-label="返回上一個" hidden>←</button>
+      <input id="vq" type="search" placeholder="隊號或場次" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button type="button" id="vqClear" class="iconbtn" data-act="vclear" aria-label="清除" hidden>✕</button>
+    </div>
+    <div id="viewOut"></div>
+  </section>
+
+  <!-- 第三頁：關於自己 -->
+  <section id="page-me" class="page" hidden>
+    <div class="pg-head"><h2>關於自己</h2><p>我們接下來的比賽。比完一場就點左邊的圓圈打勾，系統會知道我們比到哪裡。</p></div>
+    <div id="meOut"></div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="分頁">
+  <button type="button" data-act="tab" data-tab="collect"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>蒐集資訊</button>
+  <button type="button" data-act="tab" data-tab="view"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>檢視資料</button>
+  <button type="button" data-act="tab" data-tab="me"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5h12l-2.5 4 2.5 4H6"/></svg>關於自己</button>
+</nav>
+
+<dialog id="dlgForm"></dialog>
+<dialog id="dlgSet"></dialog>
+<dialog id="dlgImg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
