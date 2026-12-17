@@ -22,7 +22,11 @@
 <main>
   <!-- 第一頁：蒐集資訊 -->
   <section id="page-collect" class="page">
-    <div class="pg-head"><h2>蒐集資訊</h2><p>選一隊開始填寫。同一隊可以蒐集很多場，系統會自動平均。</p></div>
+    <div class="pg-head"><h2>蒐集資訊</h2><p id="collectDesc">選一隊開始填寫。同一隊可以蒐集很多場，系統會自動平均。</p></div>
+    <div class="mode" role="group" aria-label="蒐集類型">
+      <button type="button" data-act="mode" data-m="match">場次觀察</button>
+      <button type="button" data-act="mode" data-m="pit">開場機器</button>
+    </div>
     <div class="search"><input id="fltQ" type="search" placeholder="輸入隊號或隊名篩選…" autocomplete="off"></div>
     <div class="flt" role="group" aria-label="篩選">
       <button type="button" data-act="flt" data-f="all">全部</button>
@@ -47,7 +51,7 @@
 
   <!-- 第三頁：關於自己 -->
   <section id="page-me" class="page" hidden>
-    <div class="pg-head"><h2>關於自己</h2><p>我們接下來的比賽。比完一場就點左邊的圓圈打勾，系統會知道我們比到哪裡。</p></div>
+    <div class="pg-head"><h2>關於自己</h2><p>場上進度、我們的比賽、Skills 與面試的時間安排。比完一場就點左邊的圓圈打勾；也可以直接輸入場上目前的場次。</p></div>
     <div id="meOut"></div>
   </section>
 </main>
@@ -61,8 +65,11 @@
 <dialog id="dlgForm"></dialog>
 <dialog id="dlgSet"></dialog>
 <dialog id="dlgImg"></dialog>
+<dialog id="dlgPlan"></dialog>
+<dialog id="dlgGate" class="gate"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="plan.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
